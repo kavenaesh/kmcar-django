@@ -1,0 +1,161 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{% static "app/images/car-banner.jpg" %}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+    }
+    .feature-card {
+        transition: transform 0.3s;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+    .btn-km {
+        background: linear-gradient(to right, #FF6B6B, #FF8E53);
+        border: none;
+        color: white;
+        font-weight: 600;
+    }
+    .btn-km:hover {
+        background: linear-gradient(to right, #FF8E53, #FF6B6B);
+        color: white;
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="hero-section mb-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Discover Your Perfect Ride</h1>
+        <p class="lead mb-4">Premium selection of vehicles at unbeatable prices</p>
+        <a href="{% url 'app:inventory' %}" class="btn btn-km btn-lg px-4 py-2">Browse Inventory</a>
+    </div>
+</section>
+
+<!-- Featured Vehicles -->
+<div class="container mb-5">
+    <h2 class="text-center mb-4">Featured Vehicles</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100">
+                <img src="{% static 'app/images/featured-1.jpg' %}" class="card-img-top" alt="Luxury Sedan">
+                <div class="card-body">
+                    <h5 class="card-title">Luxury Sedan</h5>
+                    <p class="card-text">Experience premium comfort with our luxury sedan collection.</p>
+                    <a href="#" class="btn btn-km">View Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100">
+                <img src="{% static 'app/images/featured-2.jpg' %}" class="card-img-top" alt="SUV">
+                <div class="card-body">
+                    <h5 class="card-title">Family SUV</h5>
+                    <p class="card-text">Spacious and reliable SUVs for your family adventures.</p>
+                    <a href="#" class="btn btn-km">View Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card feature-card h-100">
+                <img src="{% static 'app/images/featured-3.jpg' %}" class="card-img-top" alt="Sports Car">
+                <div class="card-body">
+                    <h5 class="card-title">Sports Car</h5>
+                    <p class="card-text">High-performance vehicles for the ultimate driving experience.</p>
+                    <a href="#" class="btn btn-km">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Us -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose KM Cars</h2>
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <i class="fas fa-shield-alt fa-3x mb-3 text-danger"></i>
+                    <h4>Certified Quality</h4>
+                    <p>All vehicles undergo rigorous 150-point inspection</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <i class="fas fa-tag fa-3x mb-3 text-danger"></i>
+                    <h4>Best Prices</h4>
+                    <p>Competitive pricing with no hidden fees</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <i class="fas fa-headset fa-3x mb-3 text-danger"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Dedicated customer service team</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<div class="container my-5">
+    <h2 class="text-center mb-5">What Our Customers Say</h2>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <div class="d-flex mb-3">
+                    <img src="{% static 'app/images/user-1.jpg' %}" class="rounded-circle me-3" width="60" height="60" alt="Customer">
+                    <div>
+                        <h5 class="mb-1">Rajesh Kumar</h5>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <p>"Found my dream car at KM Cars. The process was smooth and transparent. Highly recommended!"</p>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card p-4">
+                <div class="d-flex mb-3">
+                    <img src="{% static 'app/images/user-2.jpg' %}" class="rounded-circle me-3" width="60" height="60" alt="Customer">
+                    <div>
+                        <h5 class="mb-1">Priya Sharma</h5>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <p>"Excellent customer service and great financing options. Will definitely buy from them again."</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<section class="py-5 bg-dark text-white">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Find Your Perfect Car?</h2>
+        <a href="{% url 'app:contact' %}" class="btn btn-km btn-lg px-4 py-2">Contact Us Today</a>
+    </div>
+</section>
+{% endblock %}

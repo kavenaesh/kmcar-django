@@ -1,0 +1,145 @@
+{% extends 'app/base.html' %}
+{% block title %}My Cart - KM Cars{% endblock %}
+
+{% block content %}
+<style>
+    .cart-container {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+    }
+    .cart-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .cart-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .cart-img-container {
+        height: 200px;
+        background-color: #f1f1f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .cart-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+    .quantity-control {
+        display: inline-flex;
+        align-items: center;
+    }
+    .quantity-btn {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50% !important;
+    }
+    .btn-checkout {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border: none;
+        transition: all 0.3s;
+    }
+    .btn-checkout:hover {
+        background: linear-gradient(135deg, #218838, #1aa179);
+        transform: translateY(-2px);
+    }
+    .empty-cart-icon {
+        font-size: 4rem;
+        color: #adb5bd;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Cart Header with Back Button -->
+    <div class="d-flex align-items-center mb-4">
+        <a href="{% url 'app:products' %}" class="btn btn-light rounded-circle shadow-sm me-3">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <h2 class="mb-0">My Shopping Cart</h2>
+    </div>
+
+    {% if cart_items %}
+    <!-- Cart Items Grid -->
+    <div class="row g-4">
+        {% for item in context %}
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 cart-card shadow-sm">
+                <!-- Product Image -->
+                <div class="cart-img-container">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" class="cart-img" alt="{{ item.product.name }}">
+                    {% else %}
+                        <i class="fas fa-car fa-3x text-muted"></i>
+                    {% endif %}
+                </div>
+                
+                <!-- Product Details -->
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.product.name }}</h5>
+                    <p class="text-muted mb-2">{{ item.product.brand }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="price-tag">₹{{ item.product.price }}</span>
+                        <span class="badge bg-info">In Stock</span>
+                    </div>
+                    
+                    <!-- Quantity Controls -->
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="me-2 fw-bold">Quantity:</span>
+                        <div class="quantity-control">
+                            <a href="{% url 'app:decrease_quantity' item.product.id %}" 
+                               class="btn btn-outline-secondary quantity-btn">-</a>
+                            <span class="mx-2" style="min-width: 25px; text-align: center;">{{ item.quantity }}</span>
+                            <a href="{% url 'app:increase_quantity' item.product.id %}" 
+                               class="btn btn-outline-secondary quantity-btn">+</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Item Total -->
+                    <p class="fw-bold mb-3">Item Total: ₹{% widthratio item.product.price 1 item.quantity %}</p>
+                    
+                    <!-- Remove Button -->
+                    <a href="{% url 'app:remove_from_cart' item.product.id %}" 
+                       class="btn btn-danger w-100">
+                        <i class="fas fa-trash-alt me-1"></i> Remove Item
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Order Summary -->
+    <div class="card mt-4 border-0 shadow-sm">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-1">Total Items: {{ cart_items|length }}</h5>
+                    <h4 class="mb-0 text-success">Total Amount: ₹{{ total_price }}</h4>
+                </div>
+                <a href="{% url 'app:checkout' %}" class="btn btn-checkout btn-lg px-4 text-white">
+                    <i class="fas fa-credit-card me-2"></i> Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty Cart State -->
+    <div class="text-center py-5">
+        <i class="fas fa-shopping-cart empty-cart-icon mb-4"></i>
+        <h3>Your Cart is Empty</h3>
+        <p class="text-muted mb-4">You haven't added any vehicles to your cart yet</p>
+        <a href="{% url 'app:products' %}" class="btn btn-primary px-4 py-2">
+            <i class="fas fa-car me-2"></i> Browse Vehicles
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

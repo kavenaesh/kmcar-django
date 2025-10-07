@@ -1,0 +1,17 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card border-0 shadow-sm py-5">
+        <div class="card-body">
+            <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+            <h2 class="mb-3">Order Confirmed!</h2>
+            <p class="lead">Thank you for your purchase.</p>
+            <p>Your order has been placed successfully.</p>
+            <a href="{% url 'app:products' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

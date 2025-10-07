@@ -1,0 +1,58 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background: #f8f9fa;">
+    <div class="card p-4 shadow-sm border-0" style="width: 100%; max-width: 400px; border-radius: 1rem;">
+        <div class="card-body">
+            <!-- Logo -->
+            <div class="text-center mb-4">
+                <!-- <img src="{% static 'app/images/kmcars-logo.png' %}" alt="KM Cars Logo" style="height: 60px;"> -->
+            </div>
+            
+            <h3 class="text-center mb-4">Welcome Back</h3>
+
+            <!-- Form with proper CSRF token placement -->
+            <form method="POST" action="{% url 'app:login' %}">
+                {% csrf_token %}  <!-- This must be inside the form tags -->
+
+                <!-- Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} mb-3">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- Username field -->
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" name="username" id="username" class="form-control" placeholder="Enter your username" required
+                           style="border-radius: 8px; padding: 10px 15px; border: 2px solid #E0E0E0;">
+                </div>
+
+                <!-- Password field -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required
+                           style="border-radius: 8px; padding: 10px 15px; border: 2px solid #E0E0E0;">
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="btn w-100 rounded-pill" 
+                        style="background: linear-gradient(to right, #FF6B6B, #FF8E53); color: white; padding: 10px; border: none; margin-top: 10px;">
+                    Login
+                </button>
+            </form>
+
+            <!-- Registration link -->
+            <div class="text-center mt-3">
+                <small>Don't have an account? 
+                    <a href="{% url 'app:register' %}" style="color: #FF6B6B; text-decoration: none; font-weight: 500;">Register here</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

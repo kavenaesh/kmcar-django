@@ -1,0 +1,26 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <div class="card shadow-sm border-0 py-5">
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-5x text-success mb-4"></i>
+                    <h2 class="mb-3">Thank You!</h2>
+                    <p class="lead mb-4">Your message has been sent successfully. Our team will contact you shortly.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'app:inventory' %}" class="btn btn-km px-4">
+                            Browse Inventory
+                        </a>
+                        <a href="{% url 'app:home' %}" class="btn btn-outline-secondary px-4">
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

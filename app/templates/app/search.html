@@ -1,0 +1,39 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Search Products</h2>
+    <form method="get" action="{% url 'app:search' %}">
+        <div class="input-group mb-3">
+            <input type="text" name="q" class="form-control" placeholder="Enter product name, brand ..." required>
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+
+    {% if results %}
+    <h4 class="mt-4">Search Results:</h4>
+    <ul class="list-group">
+        {% for product in results %}
+        <div class="card-body mb-3">
+            <div class="card h-100 shadow">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                        style="min-height:200px;min-width: 300px; object-fit: cover;">
+                    <strong>Brand:</strong> {{ product.brand.name }}<br>
+                    <strong>Category:</strong> {{ product.category.name }}<br>
+                    <strong>Price:</strong> ₹{{ product.price }}<br>
+                    {{ product.description|truncatewords:20 }}
+                </p>
+                <a href="{% url 'app:details' product.id %}" class="btn btn-sm btn-outline-primary w-50 mx-auto">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </ul>
+    {% elif request.GET.q %}
+    <p class="text-danger mt-4">No products found matching your search.</p>
+    {% endif %}
+</div>
+{% endblock %}

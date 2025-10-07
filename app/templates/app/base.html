@@ -1,0 +1,401 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="MK CARS - Premium Vehicle Collection">
+    <meta name="author" content="">
+    <title>{% block title %}MK CARS{% endblock %}</title>
+
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}">
+    
+    <!-- Bootstrap CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            /* Colorful Theme Variables */
+            --rainbow-1: #FF6B6B;
+            --rainbow-2: #FF8E53;
+            --rainbow-3: #FFC154;
+            --rainbow-4: #47B39D;
+            --rainbow-5: #4A69BD;
+            --rainbow-6: #A55EEA;
+        }
+        
+        body {
+            background-color: var(--light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Sidebar */
+        #sidebar-wrapper {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), #1a252f);
+            color: white;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+        
+        .sidebar-heading {
+            padding: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            background: rgba(0,0,0,0.1);
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .list-group-item {
+            background: transparent;
+            color: rgba(255,255,255,0.8);
+            border-color: rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .list-group-item:hover, 
+        .list-group-item:focus {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            border-left-color: var(--accent);
+        }
+        
+        .list-group-item.active {
+            background: rgba(255,255,255,0.05);
+            border-left-color: var(--accent);
+            color: white;
+        }
+        
+        /* Main Content */
+        #page-content-wrapper {
+            min-width: 0;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 0.75rem 1rem;
+        }
+        
+        #sidebarToggle {
+            background: var(--gradient);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        #sidebarToggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Buttons */
+        .btn-outline-primary {
+            border-color: var(--accent);
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-gradient {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #FF8E53, #FF6B6B);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+        }
+        
+        /* Colorful Button Variant */
+        .btn-rainbow {
+            background: linear-gradient(90deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6));
+            color: white;
+            border: none;
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Alerts */
+        .alert {
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Badges */
+        .badge {
+            font-weight: 500;
+            padding: 0.35em 0.65em;
+        }
+        
+        /* Colorful Badges */
+        .badge-rainbow-1 { background: var(--rainbow-1); }
+        .badge-rainbow-2 { background: var(--rainbow-2); }
+        .badge-rainbow-3 { background: var(--rainbow-3); }
+        .badge-rainbow-4 { background: var(--rainbow-4); }
+        .badge-rainbow-5 { background: var(--rainbow-5); }
+        .badge-rainbow-6 { background: var(--rainbow-6); }
+        
+        /* Content Container */
+        .content-container {
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            margin: 1rem;
+        }
+        
+        /* Colorful Card */
+        .card-rainbow {
+            border-top: 4px solid;
+            border-image: linear-gradient(90deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4), 
+                var(--rainbow-5), 
+                var(--rainbow-6)) 1;
+        }
+        
+        /* Featured Vehicle Highlight */
+        .featured-vehicle {
+            position: relative;
+            overflow: hidden;
+        }
+        .featured-vehicle::before {
+            content: "FEATURED";
+            position: absolute;
+            top: 10px;
+            right: -25px;
+            background: var(--rainbow-1);
+            color: white;
+            padding: 3px 30px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 1;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            #sidebar-wrapper {
+                position: fixed;
+                z-index: 1040;
+                transform: translateX(-100%);
+            }
+            
+            #sidebar-wrapper.toggled {
+                transform: translateX(0);
+            }
+            
+            #page-content-wrapper {
+                padding-left: 0;
+            }
+        }
+    </style>
+    
+    <!-- Core theme CSS -->
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+</head>
+<body>  
+    <div class="d-flex" id="wrapper">
+        <!-- Sidebar-->
+        <div class="border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading">
+                <img src="{% static 'app/images/logo-white.png' %}" alt="MK CARS" height="40">
+            </div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action p-3 {% if request.path == '/' %}active{% endif %}" 
+                   href="{% url 'app:home' %}">
+                    <i class="fas fa-home me-2"></i> Home
+                </a>
+                <a class="list-group-item list-group-item-action p-3 {% if 'search' in request.path %}active{% endif %}" 
+                   href="{% url 'app:search' %}">
+                    <i class="fas fa-search me-2"></i> Search
+                </a>
+                <a class="list-group-item list-group-item-action p-3 {% if 'products' in request.path %}active{% endif %}" 
+                   href="{% url 'app:products' %}">
+                    <i class="fas fa-car me-2"></i> Vehicles
+                </a>          
+                <a class="list-group-item list-group-item-action p-3 {% if 'login' in request.path %}active{% endif %}" 
+                   href="{% url 'app:login' %}">
+                    <i class="fas fa-sign-in-alt me-2"></i> Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Page content wrapper-->
+        <div id="page-content-wrapper">
+            <!-- Top navigation-->
+            <nav class="navbar navbar-expand-lg navbar-light border-bottom">
+                <div class="container-fluid">
+                    <button class="btn btn-gradient" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                            <li class="nav-item">
+                                <a class="btn btn-outline-primary position-relative me-2" href="{% url 'app:mycart' %}">
+                                    <i class="fas fa-shopping-cart me-1"></i> Cart
+                                    {% if cart_count > 0 %}
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        {{ cart_count }}
+                                    </span>
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <!-- <li class="nav-item">
+                                <a class="btn btn-rainbow" href="{% url 'app:contact' %}">
+                                    <i class="fas fa-phone-alt me-1"></i> Contact
+                                </a>
+                            </li> -->
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Django Messages Display -->
+            {% if messages %}
+                <div class="container mt-3">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            <div class="d-flex align-items-center">
+                                <i class="fas 
+                                    {% if message.tags == 'success' %}fa-check-circle
+                                    {% elif message.tags == 'error' %}fa-exclamation-circle
+                                    {% elif message.tags == 'warning' %}fa-exclamation-triangle
+                                    {% else %}fa-info-circle{% endif %} 
+                                    me-2"></i>
+                                <div>{{ message }}</div>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Page content-->
+            <!-- <div class="content-container"> -->
+                <!-- Special Offers Banner -->
+                <!-- <div class="text-center mb-4">
+                    <button class="btn btn-rainbow btn-lg mb-3">
+                        <i class="fas fa-sparkles me-2"></i> Summer Special Offers
+                    </button>
+                    <div>
+                        <span class="badge badge-rainbow-1 me-1">New Arrivals</span>
+                        <span class="badge badge-rainbow-3 me-1">Limited Stock</span>
+                        <span class="badge badge-rainbow-5">0% Financing</span>
+                    </div>
+                </div> -->
+
+                {% block content %}
+                <!-- Sample Vehicle Card (for demonstration) -->
+                <div class="card card-rainbow mb-4 featured-vehicle">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-star me-2"></i>2024 Porsche 911 Turbo S
+                            </h5>
+                            <span class="badge badge-rainbow-4">Just Arrived</span>
+                        </div>
+                        <hr>
+                        <p class="card-text">Experience the thrill of this premium sports car with our exclusive test drive offer.</p>
+                        <a href="#" class="btn btn-rainbow btn-sm">
+                            <i class="fas fa-calendar-alt me-1"></i> Schedule Demo
+                        </a>
+                    </div>
+                </div>
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap core JS -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Toggle sidebar
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar-wrapper').classList.toggle('toggled');
+        });
+        
+        // Close sidebar on mobile after clicking a link
+        document.querySelectorAll('#sidebar-wrapper a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth < 768) {
+                    document.getElementById('sidebar-wrapper').classList.add('toggled');
+                }
+            });
+        });
+
+        // Smooth transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '1';
+        });
+
+        // Animate rainbow elements on hover
+        document.querySelectorAll('.btn-rainbow').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.animationDuration = '3s';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.animationDuration = '8s';
+            });
+        });
+    </script>
+    
+    <!-- Core theme JS -->
+    <script src="{% static 'js/scripts.js' %}"></script>
+</body>
+</html>
